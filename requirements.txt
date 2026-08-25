@@ -1,0 +1,37 @@
+# GraphRAG 医疗问答系统依赖
+# 安装（国内镜像）：pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+# ---- 核心：LLM / Embedding / 图数据库 ----
+dashscope>=1.20.0
+neo4j>=5.20.0
+pydantic>=2.0
+
+# ---- 工作流编排（LangGraph + LangChain）----
+langgraph>=0.2.0
+langchain>=0.2.0
+langchain-community>=0.2.0
+pyyaml>=6.0
+
+# ---- 日志 ----
+loguru>=0.7
+
+# ---- 数据处理 ----
+pandas>=2.0
+numpy>=1.24
+tqdm>=4.65
+
+# ---- 向量 / 检索（ChromaDB 独立向量库）----
+chromadb>=0.5.0
+
+# ---- 图谱可视化 ----
+pyvis>=0.3
+
+# ---- Web 界面 ----
+streamlit>=1.30
+
+# ---- 社区检测（Phase 5 Global Search 使用）----
+leidenalg>=0.10
+igraph>=0.11
+
+# ---- 测试 ----
+pytest>=7.0

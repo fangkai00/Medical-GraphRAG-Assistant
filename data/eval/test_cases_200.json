@@ -1,0 +1,2273 @@
+{
+  "_meta": {
+    "description": "Phase 8 自动派生测试集（200 条）",
+    "version": "2.0",
+    "created": "2026-08-24",
+    "total": 200,
+    "main_dept_cases": 150,
+    "cross_dept_cases": 50
+  },
+  "cases": [
+    {
+      "id": "M001",
+      "question": "包皮术后十天勃起困难，是否属于正常恢复过程？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_020643"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M002",
+      "question": "乳腺增生与情绪波动和激素变化有关吗？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_028026"
+      ],
+      "expected_has_info": true,
+      "category": "原因"
+    },
+    {
+      "id": "M003",
+      "question": "便血持续较久，痔疮有哪些非手术治疗方法？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_008908"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M004",
+      "question": "尿道口沙疼伴排尿痛一个月，需做哪些检查确诊？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_053044"
+      ],
+      "expected_has_info": true,
+      "category": "检查"
+    },
+    {
+      "id": "M005",
+      "question": "肛门内摸到硬块，是否需要排除肿瘤可能？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_064125"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M006",
+      "question": "疝气手术后复发风险高吗？是否必须手术而非长期使用疝气带？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_087796"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M007",
+      "question": "哺乳期吃柚子会影响母乳质量或导致宝宝腹泻吗？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_007686"
+      ],
+      "expected_has_info": true,
+      "category": "护理"
+    },
+    {
+      "id": "M008",
+      "question": "青春期阴茎发育后，包皮过长会自然改善吗？需不需要手术干预？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_024365"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M009",
+      "question": "胆囊炎可能引起胸痛和后背痛吗？母乳期能用哪些安全药物缓解？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_053792"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "M010",
+      "question": "水样腹泻伴恶心欲吐但吐不出，可能是急性胃肠炎吗？如何快速缓解？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_012834"
+      ],
+      "expected_has_info": true,
+      "category": "症状"
+    },
+    {
+      "id": "M011",
+      "question": "盆腔脓肿常见的致病菌有哪些？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_056066"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M012",
+      "question": "脑出血后出现夜间排尿困难，有哪些非插管的应急缓解方法？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_050039"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M013",
+      "question": "包皮过长引发龟头瘙痒和红疹，是否必须手术？去哪家医院做合适？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_021806"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M014",
+      "question": "如何通过触诊和伴随症状初步区分急性淋巴结炎和淋巴结核？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_058849"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M015",
+      "question": "痔疮患者能否适量吃辣椒？用苦瓜绿豆等清热食物能否中和刺激？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_077331"
+      ],
+      "expected_has_info": true,
+      "category": "护理"
+    },
+    {
+      "id": "M016",
+      "question": "肛周脓肿的常见病因有哪些？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_000283"
+      ],
+      "expected_has_info": true,
+      "category": "原因"
+    },
+    {
+      "id": "M017",
+      "question": "肝内胆管结石会引起哪些身体不适表现？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_034796"
+      ],
+      "expected_has_info": true,
+      "category": "症状"
+    },
+    {
+      "id": "M018",
+      "question": "鼻子不适伴淋巴结肿大，是否可能由淋巴结炎引起？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_064839"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M019",
+      "question": "孩子持续腹泻15天且药物无效，该如何调整护理和用药？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_073470"
+      ],
+      "expected_has_info": true,
+      "category": "护理"
+    },
+    {
+      "id": "M020",
+      "question": "小儿疝气的主要发病机制是什么？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_006573"
+      ],
+      "expected_has_info": true,
+      "category": "原因"
+    },
+    {
+      "id": "M021",
+      "question": "帕金森病早期常用哪些药物来改善运动迟缓和震颤？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_063514"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "M022",
+      "question": "突然拉肚子可能与哪些消化道疾病或感染有关？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_012225"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M023",
+      "question": "31天宝宝便血伴白细胞满视野，是否一定是细菌性痢疾？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_070912"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M024",
+      "question": "小儿女孩腹股沟出现可复性包块，是否提示疝气？常见表现有哪些？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_006631"
+      ],
+      "expected_has_info": true,
+      "category": "症状"
+    },
+    {
+      "id": "M025",
+      "question": "变应性脉管炎导致口腔溃疡和下肢结节，有哪些针对性治疗方法？",
+      "department": "外科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "SU_074183"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M026",
+      "question": "宫颈息肉需要先切除才能上节育环吗？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_135191"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M027",
+      "question": "输卵管堵塞会影响月经周期或经量吗？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_036278"
+      ],
+      "expected_has_info": true,
+      "category": "症状"
+    },
+    {
+      "id": "M028",
+      "question": "非哺乳期脓性乳头溢液是否提示乳腺癌可能？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_133160"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M029",
+      "question": "怀孕42天在西安做无痛人流是否属于最佳时机？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_131218"
+      ],
+      "expected_has_info": true,
+      "category": "检查"
+    },
+    {
+      "id": "M030",
+      "question": "免疫性不孕有哪些临床可干预的治疗方法？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_016654"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M031",
+      "question": "怀孕期间长期服用维生素E是否安全？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_105646"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "M032",
+      "question": "孕40周出现阵痛但胎动减少，是否提示胎儿异常？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_113366"
+      ],
+      "expected_has_info": true,
+      "category": "症状"
+    },
+    {
+      "id": "M033",
+      "question": "慢性宫颈炎持续一年未治疗，是否会发展为宫颈癌？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_042391"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M034",
+      "question": "无痛人流术后一个月未来月经，是否属于正常范围？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_000851"
+      ],
+      "expected_has_info": true,
+      "category": "检查"
+    },
+    {
+      "id": "M035",
+      "question": "宫颈糜烂手术后三天同房，可能带来哪些风险？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_041502"
+      ],
+      "expected_has_info": true,
+      "category": "护理"
+    },
+    {
+      "id": "M036",
+      "question": "月经前数天出现黑褐色分泌物，之后转红，持续半年，可能是什么原因？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_085376"
+      ],
+      "expected_has_info": true,
+      "category": "原因"
+    },
+    {
+      "id": "M037",
+      "question": "B超未见附件异常但仍有宫外孕疑虑，还需做哪些检查确诊？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_057551"
+      ],
+      "expected_has_info": true,
+      "category": "检查"
+    },
+    {
+      "id": "M038",
+      "question": "下体瘙痒、内裤发黄，是否与子宫内膜异位症有关？该病有哪些常见类型？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_068961"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M039",
+      "question": "18岁女性月经量少、色暗、周期紊乱，B超提示子宫内膜不均质增厚，该如何调经治疗？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_003010"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M040",
+      "question": "慢性宫颈炎伴小腹痛、怕冷，影响生育吗？哪种治疗方法起效快且对备孕友好？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_029243"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M041",
+      "question": "乳头内陷是否需要手术矫正？手术风险大吗？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_069130"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M042",
+      "question": "紧急避孕失败怀孕了，胎儿健康风险高吗？还能继续妊娠吗？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_015185"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M043",
+      "question": "孕妇严重便秘，能吃复方芦荟胶囊或麻仁丸吗？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_098794"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "M044",
+      "question": "更年期综合症除了吃逍遥丸和谷维素，还有哪些日常调理方法？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_040087"
+      ],
+      "expected_has_info": true,
+      "category": "护理"
+    },
+    {
+      "id": "M045",
+      "question": "外阴瘙痒伴小丘疹样疼痛突起，可能是哪种妇科炎症？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_041980"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M046",
+      "question": "宫颈1度糜烂伴盆腔积液，腹胀是否与积液有关？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_101703"
+      ],
+      "expected_has_info": true,
+      "category": "症状"
+    },
+    {
+      "id": "M047",
+      "question": "剖腹产后便秘，哪些食物能安全有效缓解？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_030030"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M048",
+      "question": "人流前查出盆腔炎，必须手术才能治好吗？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_078427"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M049",
+      "question": "基础体温升高持续18天以上，是否提示已怀孕？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_095585"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M050",
+      "question": "更年期综合征常用哪些中成药调理？",
+      "department": "妇产科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "OB_040088"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "M051",
+      "question": "手指沾前列腺液后插入阴道，会导致怀孕吗？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_035135"
+      ],
+      "expected_has_info": true,
+      "category": "原因"
+    },
+    {
+      "id": "M052",
+      "question": "一激动就射精，属于早泄吗？需要吃药还是手术？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_060761"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M053",
+      "question": "睾丸胀痛、触痛明显且一侧肿大，该用什么药治疗？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_006007"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "M054",
+      "question": "性生活仅几分钟即射精且性欲低下，是阳痿早泄吗？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_027888"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M055",
+      "question": "龟头红肿起水泡，确诊为龟头炎，怎么用药效果好？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_008676"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M056",
+      "question": "无精症且染色体正常，是否还有自然生育可能？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_042566"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M057",
+      "question": "前列腺钙化灶需要吃药或手术吗？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_047466"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M058",
+      "question": "早泄长期用药无效，是否与前列腺炎有关？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_032115"
+      ],
+      "expected_has_info": true,
+      "category": "原因探讨"
+    },
+    {
+      "id": "M059",
+      "question": "前列腺增生导致尿频尿急，日常该注意哪些事？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_021434"
+      ],
+      "expected_has_info": true,
+      "category": "护理"
+    },
+    {
+      "id": "M060",
+      "question": "腰酸持续两年，会是慢性前列腺炎引起的吗？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_046632"
+      ],
+      "expected_has_info": true,
+      "category": "症状"
+    },
+    {
+      "id": "M061",
+      "question": "早泄伴前列腺炎，吃药能治好吗？需要手术吗？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_035035"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M062",
+      "question": "晨勃消失是不是性功能障碍？该怎么调理或检查？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_021336"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M063",
+      "question": "肾阳虚引起的前列腺炎，中医怎么辨证治疗？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_060313"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M064",
+      "question": "左侧睾丸疼一年，伴腰酸乏力和性能力下降，该挂什么科查？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_009117"
+      ],
+      "expected_has_info": true,
+      "category": "检查"
+    },
+    {
+      "id": "M065",
+      "question": "前列腺囊肿引起睾丸胀痛和触痛，需不需要手术？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_013239"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M066",
+      "question": "儿童包皮过长不手术，会影响阴茎发育和将来生育吗？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_041407"
+      ],
+      "expected_has_info": true,
+      "category": "原因"
+    },
+    {
+      "id": "M067",
+      "question": "龟头炎反复有灼热感，是否需要做细菌培养和药敏试验来精准用药？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_037987"
+      ],
+      "expected_has_info": true,
+      "category": "检查"
+    },
+    {
+      "id": "M068",
+      "question": "前列腺炎治愈后，日常饮食和生活习惯上该如何科学预防复发？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_075215"
+      ],
+      "expected_has_info": true,
+      "category": "护理"
+    },
+    {
+      "id": "M069",
+      "question": "性欲低下伴早泄，是否与心理压力或不良生活习惯有关？需要药物干预吗？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_025220"
+      ],
+      "expected_has_info": true,
+      "category": "原因"
+    },
+    {
+      "id": "M070",
+      "question": "39岁出现插入即射，可能涉及哪些生理、心理或疾病因素？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_004208"
+      ],
+      "expected_has_info": true,
+      "category": "原因"
+    },
+    {
+      "id": "M071",
+      "question": "阳痿有哪些中医治疗方法？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_009359"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M072",
+      "question": "憋尿后睾丸疼，需要做哪些检查来明确原因？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_049890"
+      ],
+      "expected_has_info": true,
+      "category": "检查"
+    },
+    {
+      "id": "M073",
+      "question": "阴茎勃起缓慢、不坚伴早泄和失眠多梦，可能是什么体质问题？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_052690"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M074",
+      "question": "勃起后龟头肿痛，是否需查前列腺液来确诊前列腺炎？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_081073"
+      ],
+      "expected_has_info": true,
+      "category": "检查"
+    },
+    {
+      "id": "M075",
+      "question": "遗精、尿频、早泄、腰酸腿软、耳鸣，应重点排查哪些病因？",
+      "department": "男科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "AN_022448"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M076",
+      "question": "宝宝持续一周绿便伴水样泡沫，可能是什么原因？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_055998"
+      ],
+      "expected_has_info": true,
+      "category": "原因"
+    },
+    {
+      "id": "M077",
+      "question": "9个月宝宝进食鱼后突发呕吐，需优先排查哪些问题？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_055774"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M078",
+      "question": "6岁扁桃体炎孩子食欲差，饮食上应避免哪些食物？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_000943"
+      ],
+      "expected_has_info": true,
+      "category": "护理"
+    },
+    {
+      "id": "M079",
+      "question": "4岁脑瘫患儿治疗半年效果不明显，还有哪些康复方向可尝试？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_036593"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M080",
+      "question": "7岁孩子扁桃体炎伴高烧不退，家庭可先用什么退热和消炎措施？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_007101"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "M081",
+      "question": "孩子总说热、穿得少，是否提示发热或感染？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_054295"
+      ],
+      "expected_has_info": true,
+      "category": "症状"
+    },
+    {
+      "id": "M082",
+      "question": "3岁男孩咽痛、声哑、低烧，可能是扁桃体炎吗？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_009306"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M083",
+      "question": "3岁孩子白细胞12.5×10⁹/L，需要用药或进一步检查吗？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_028082"
+      ],
+      "expected_has_info": true,
+      "category": "检查"
+    },
+    {
+      "id": "M084",
+      "question": "出生2周宝宝皮肤黄但吃睡好，黄疸多久能消退？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_030163"
+      ],
+      "expected_has_info": true,
+      "category": "护理"
+    },
+    {
+      "id": "M085",
+      "question": "7岁女童扁桃体炎伴低烧，饮食上该忌口哪些食物？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_009881"
+      ],
+      "expected_has_info": true,
+      "category": "护理"
+    },
+    {
+      "id": "M086",
+      "question": "宝宝腹腔淋巴结肿大后食欲差，是否与淋巴结肿大直接相关？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_062464"
+      ],
+      "expected_has_info": true,
+      "category": "症状"
+    },
+    {
+      "id": "M087",
+      "question": "幼儿急疹期间使用退烧药是否会影响病情恢复或掩盖症状？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_059306"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "M088",
+      "question": "新生儿出生7天突发喷射性呕吐伴腹泻，需优先排查哪些病理性原因？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_030009"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M089",
+      "question": "新生儿蓝光治疗黄疸一般需要持续多少天？影响疗程长短的关键因素是什么？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_025114"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M090",
+      "question": "4岁儿童反复感冒后打呼、流黄绿色涕、睡眠不安，是否必须手术处理腺样体肥大？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_075785"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M091",
+      "question": "婴幼儿扁桃体发炎时除了嗓子疼和低烧，还会有哪些典型症状？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_008835"
+      ],
+      "expected_has_info": true,
+      "category": "症状"
+    },
+    {
+      "id": "M092",
+      "question": "孩子体温37.5℃（头颈测量）误服美林，会有哪些风险或副作用？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_046679"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "M093",
+      "question": "3岁儿童扁桃体发炎可能引发哪些严重并发症？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_009288"
+      ],
+      "expected_has_info": true,
+      "category": "症状"
+    },
+    {
+      "id": "M094",
+      "question": "卧蚕是疾病还是正常解剖结构？由什么组织构成？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_036602"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M095",
+      "question": "31个月宝宝感冒后打呼噜、张口呼吸，是否提示腺样体肥大？如何处理？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_078355"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M096",
+      "question": "宝宝总是向左歪头并出现左右面部不对称，可能是什么原因？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_024933"
+      ],
+      "expected_has_info": true,
+      "category": "原因"
+    },
+    {
+      "id": "M097",
+      "question": "5岁孩子确诊手足口病，有哪些安全有效的抗病毒药物可选？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_031859"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "M098",
+      "question": "8岁多女孩单侧乳房发育，是否属于性早熟？需做哪些检查？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_018375"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M099",
+      "question": "宝宝踝阵挛持续存在，会影响运动发育吗？最严重后果是什么？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_024959"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M100",
+      "question": "2岁孩子耳痛、流黄脓伴低烧，是否提示急性中耳炎？如何规范处理？",
+      "department": "儿科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "PE_004118"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M101",
+      "question": "癫痫发作时全身抽搐、口吐白沫，有哪些有效治疗方法？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_052894"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M102",
+      "question": "慢性肾功能衰竭患者备孕期间服药，胎儿畸形风险高吗？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_074611"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "M103",
+      "question": "亚急性联合变性脊髓病变与维生素缺乏有关吗？如何补充？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_059565"
+      ],
+      "expected_has_info": true,
+      "category": "原因"
+    },
+    {
+      "id": "M104",
+      "question": "癫痫患者夜间磨牙是否与疾病本身相关？如何缓解？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_160974"
+      ],
+      "expected_has_info": true,
+      "category": "症状"
+    },
+    {
+      "id": "M105",
+      "question": "脂肪肝治愈后容易复发吗？日常需注意哪些饮食和运动？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_074524"
+      ],
+      "expected_has_info": true,
+      "category": "护理"
+    },
+    {
+      "id": "M106",
+      "question": "癫痫大发作时 bystander 应该采取哪些紧急处理措施？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_029302"
+      ],
+      "expected_has_info": true,
+      "category": "护理"
+    },
+    {
+      "id": "M107",
+      "question": "典型心绞痛合并高血压患者日常饮食和用药需注意什么？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_057383"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M108",
+      "question": "溺水后大脑缺氧超过几分钟可能造成不可逆神经损伤？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_024428"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M109",
+      "question": "35岁肥胖人群患高血压，减重是否有助于血压控制？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_026986"
+      ],
+      "expected_has_info": true,
+      "category": "原因"
+    },
+    {
+      "id": "M110",
+      "question": "长期久坐导致腹胀明显、食欲下降，是否需要就医排查器质性疾病？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_113748"
+      ],
+      "expected_has_info": true,
+      "category": "检查"
+    },
+    {
+      "id": "M111",
+      "question": "腹直肌是人体哪个部位的肌肉？有什么生理功能？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_113104"
+      ],
+      "expected_has_info": true,
+      "category": "解剖"
+    },
+    {
+      "id": "M112",
+      "question": "乙肝大三阳、HBV-DNA曾转阴但肝功正常，现在需要吃药吗？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_113931"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M113",
+      "question": "日常生活中哪些具体措施能降低感冒发生风险？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_146142"
+      ],
+      "expected_has_info": true,
+      "category": "护理"
+    },
+    {
+      "id": "M114",
+      "question": "青霉素引发血清病性荨麻疹后，应如何用药缓解皮疹和关节痛？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_042218"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "M115",
+      "question": "罗格列酮和二甲双胍联合使用对改善胰岛素敏感性有何作用？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_164261"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "M116",
+      "question": "胆汁反流性胃炎伴幽门开放不全，有哪些中西医结合治疗方法？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_006986"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M117",
+      "question": "产后头痛频繁，同时想恢复孕前体型，该从哪些方面入手调理？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_102466"
+      ],
+      "expected_has_info": true,
+      "category": "护理"
+    },
+    {
+      "id": "M118",
+      "question": "吃完槟榔后头晕恶心，可能涉及哪些内科常见病因？需要做哪些检查？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_102060"
+      ],
+      "expected_has_info": true,
+      "category": "检查"
+    },
+    {
+      "id": "M119",
+      "question": "乙肝肝硬化失代偿期伴腹水及面部腹部浮肿，核心治疗手段是什么？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_058800"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M120",
+      "question": "小儿支原体肺炎咳嗽迁延不愈，标准药物疗程和家庭护理要点有哪些？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_022889"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "M121",
+      "question": "胃炎早期常见哪些不适表现？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_024677"
+      ],
+      "expected_has_info": true,
+      "category": "症状"
+    },
+    {
+      "id": "M122",
+      "question": "父母没有癫痫，孩子得癫痫的可能性高吗？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_153188"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M123",
+      "question": "孕期患肠胃炎，哪些治疗方法对胎儿相对安全？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_011435"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M124",
+      "question": "已做冠脉CT造影，还需做ECT心肌显像评估心肌缺血吗？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_164759"
+      ],
+      "expected_has_info": true,
+      "category": "检查"
+    },
+    {
+      "id": "M125",
+      "question": "高血压患者能否饮用三七药酒？",
+      "department": "内科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "IM_001706"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "M126",
+      "question": "直肠癌患者出现便血、便秘和恶心厌食，该如何科学应对？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_029647"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M127",
+      "question": "多发性骨髓瘤骨髓穿刺为何需选特定部位？不同部位结果会不一致吗？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_035507"
+      ],
+      "expected_has_info": true,
+      "category": "检查"
+    },
+    {
+      "id": "M128",
+      "question": "57岁食道癌患者拒绝手术放化疗，单用中医治疗多久能观察到症状改善？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_050572"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M129",
+      "question": "子宫内膜癌肉瘤和普通子宫内膜癌在病理性质和治疗反应上有何关键区别？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_048531"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M130",
+      "question": "卵巢癌术后三年复发伴腹痛出血，晚期阶段有哪些兼顾生存期与生活质量的治疗选择？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_005614"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M131",
+      "question": "肺癌晚期已转移至肝脾，还有哪些有效治疗手段可延长生存期？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_028770"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M132",
+      "question": "肺癌晚期患者如何通过综合治疗缓解症状并提高生活质量？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_048667"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M133",
+      "question": "肺癌晚期不能手术时，放疗联合哪些药物或中药能减轻副作用并控制病情？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_035045"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "M134",
+      "question": "已接种第一针HPV疫苗，担心后续剂次安全性，是否还能继续接种？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_017390"
+      ],
+      "expected_has_info": true,
+      "category": "检查"
+    },
+    {
+      "id": "M135",
+      "question": "肠系膜囊肿多大需要手术？无症状的小囊肿需不需要治疗？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_034015"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M136",
+      "question": "睾丸旁无痛硬块且与睾丸相连，可能是精液囊肿吗？需要做哪些检查确诊？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_063668"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M137",
+      "question": "左肺上叶肺癌术后，下一步应选择哪种化疗方案？是否需结合病理类型制定？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_058742"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M138",
+      "question": "胰腺癌早期常被误认为消化不良，具体有哪些易被忽略的预警信号？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_008415"
+      ],
+      "expected_has_info": true,
+      "category": "症状"
+    },
+    {
+      "id": "M139",
+      "question": "52岁女性长期轻微不适未就诊，哪些表现提示需尽快排查肺癌？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_004536"
+      ],
+      "expected_has_info": true,
+      "category": "症状"
+    },
+    {
+      "id": "M140",
+      "question": "卵巢癌确诊后，应优先考虑哪些具备多学科诊疗能力的医院进行规范治疗？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_005162"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M141",
+      "question": "前列腺癌分期标准是什么？不同分期对应哪些治疗方式？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_027785"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M142",
+      "question": "胃癌有哪些常用化疗药物？是否存在低毒、天然来源的辅助治疗选择？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_050917"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "M143",
+      "question": "化疗后白细胞减少导致乏力、食欲下降，该如何升白和改善全身状态？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_047346"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M144",
+      "question": "肿瘤标志物检测值为400，是否提示癌症？需做哪些进一步检查？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_001379"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M145",
+      "question": "吞咽困难是食道癌早期信号吗？还有哪些伴随症状需警惕？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_050222"
+      ],
+      "expected_has_info": true,
+      "category": "症状"
+    },
+    {
+      "id": "M146",
+      "question": "肝血管瘤直径1厘米，是否需要治疗或定期复查？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_036465"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M147",
+      "question": "声带恶性肿瘤术后确诊，下一步必须全喉切除并化疗吗？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_014727"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M148",
+      "question": "会厌囊肿属于恶性肿瘤吗？手术能否根治？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_037372"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "M149",
+      "question": "食管癌术后进食困难，放置食管支架能改善进食能力吗？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_040041"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "M150",
+      "question": "胆管癌晚期患者还能活多久？有哪些方法缓解症状？",
+      "department": "肿瘤科",
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "ON_004197"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "C001",
+      "question": "高血压、糖尿病合并慢性宫颈炎和前列腺炎，如何综合管理避免影响生育和心脏健康？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]",
+        "[3]"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "C002",
+      "question": "发热不出汗、心慌失眠，是否与妇科感染或幼儿急疹相关？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]",
+        "[3]"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C003",
+      "question": "前列腺炎患者合并乙肝大三阳，能否继续服用头孢拉定和前茅倍喜胶囊？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "C004",
+      "question": "甲状腺瘤液化和盆腔积液是否都可能与内分泌紊乱相关？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C005",
+      "question": "婴儿睾丸过大伴便血，是否与肿瘤或内分泌疾病相关？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[3]"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C006",
+      "question": "儿童夜间小腿骨痛、反复哭闹说热、突发抽搐口吐白沫，可能的共同病因是什么？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2",
+        "3"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C007",
+      "question": "儿童睾丸肿痛伴低热咳嗽，需考虑睾丸炎还是上呼吸道感染相关反应？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C008",
+      "question": "儿童扁桃体发炎伴发热，成年后易患前列腺炎，如何从饮食和生活习惯上综合预防？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]"
+      ],
+      "expected_has_info": true,
+      "category": "预防"
+    },
+    {
+      "id": "C009",
+      "question": "婴儿拉绿屎与母亲滴虫性阴道炎是否有关联？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C010",
+      "question": "大笑漏尿和龟头红肿水泡，是否与泌尿系统感染或盆底功能障碍有关？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C011",
+      "question": "胃炎、肾结石和早泄是否可能与长期熬夜有关联？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]",
+        "[3]"
+      ],
+      "expected_has_info": true,
+      "category": "病因"
+    },
+    {
+      "id": "C012",
+      "question": "免疫性不孕患者备孕期间发现儿童弱视，如何协调妇产科与儿科治疗方案？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "C013",
+      "question": "儿童反复发热、睾丸肿胀伴流脓涕，需考虑哪些跨科室疾病？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C014",
+      "question": "前列腺炎是否会引起腰酸？手足口病由什么病毒引起？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C015",
+      "question": "年轻女性月经不调伴子宫内膜增厚，需排查卵巢癌可能，应如何跨科就诊？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[3]"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C016",
+      "question": "夫妻长期不孕，男方有早泄性欲低，女方疑输卵管堵塞，该如何联合诊治？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C017",
+      "question": "癫痫患者备孕期间如何调整抗癫痫药物并进行染色体检查？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]"
+      ],
+      "expected_has_info": true,
+      "category": "治疗|检查"
+    },
+    {
+      "id": "C018",
+      "question": "更年期情绪暴躁、神经衰弱与肺癌晚期或前列腺炎是否存在关联？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[2]",
+        "[1]",
+        "[3]"
+      ],
+      "expected_has_info": true,
+      "category": "症状"
+    },
+    {
+      "id": "C019",
+      "question": "孕晚期外阴瘙痒、黄带伴阵痛但胎动减少，是否与感染或胎儿窘迫有关？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C020",
+      "question": "夫妻同房后女方反复妇科炎症且不孕，男方包皮过长和早泄，需哪些科室联合诊治？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[2]",
+        "[3]"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C021",
+      "question": "肚子疼、拉稀伴肛门疼痛，是肠胃炎还是混合痔加重？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C022",
+      "question": "抽动症患者备孕期间能否进行人工授精？涉及神经内科和妇产科",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "C023",
+      "question": "咳嗽头痛伴嗜睡，是否需排查中毒或肿瘤相关副肿瘤综合征？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C024",
+      "question": "胆结石患者出现月经不调，是否与用药、胆道疾病或生活方式相关？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C025",
+      "question": "更年期情绪暴躁伴癫痫患者夜间磨牙，如何安全用药缓解？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "C026",
+      "question": "外阴瘙痒伴皮肤破损及儿童反复哭闹说热，可能涉及哪些系统性疾病或感染？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C027",
+      "question": "上环后小腹疼痛怕冷，同时有脑梗塞病史，是否需多科室联合评估妇科及神经功能？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C028",
+      "question": "癫痫患者合并肺癌晚期，抗癫痫药与化疗药如何联用避免相互作用？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "C029",
+      "question": "血清病性荨麻疹伴发热、关节痛和腹泻，需哪些科室协同诊治？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C030",
+      "question": "勃起功能障碍伴背部疼痛和前列腺炎，需哪些科室联合诊疗？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2",
+        "3"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C031",
+      "question": "卵巢癌患者长期便秘和口臭，是否与肿瘤或治疗相关？需哪些科室联合诊疗？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C032",
+      "question": "恶心、小腹疼痛、怕冷，可能涉及胃炎和宫颈炎，需如何综合诊治？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C033",
+      "question": "儿童生殖器发青疼痛伴哭闹不休，是否与睾丸扭转或感染有关？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[2]",
+        "[3]"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C034",
+      "question": "女性出现乏力、食欲减退、面色苍白，伴耳痛和低烧，应如何排查卵巢癌、流产相关感染及儿童中耳炎？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]",
+        "[3]"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C035",
+      "question": "下体瘙痒伴内衣发黄，是否可能与肺癌误诊或子宫内膜异位症相关？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C036",
+      "question": "长期憋尿导致下体瘙痒和前列腺异常，需挂哪几个科室检查？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]"
+      ],
+      "expected_has_info": true,
+      "category": "检查"
+    },
+    {
+      "id": "C037",
+      "question": "输卵管炎症通而不畅和早泄是否都需复检及药物治疗？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "C038",
+      "question": "癫痫患者合并扁桃体炎低烧时饮食与用药需注意什么？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2"
+      ],
+      "expected_has_info": true,
+      "category": "护理"
+    },
+    {
+      "id": "C039",
+      "question": "儿童使用青霉素后出现发热、皮疹、关节痛及咳嗽，应如何鉴别血清病性荨麻疹与小儿肺炎？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C040",
+      "question": "儿童反复腹痛伴淋巴结肿大与成人早泄是否存在潜在内分泌或免疫系统关联？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C041",
+      "question": "睾丸疼痛伴反复发热、白带增多及腰坠感，需哪些科室联合诊治？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[2]",
+        "[3]"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C042",
+      "question": "术后勃起困难、便秘及失眠头脑不清醒，可能涉及哪些科室的综合干预？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2",
+        "3"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "C043",
+      "question": "手足口病儿童用药与孕妇阴道出血、前列腺炎早泄的药物安全性如何兼顾？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]",
+        "[3]"
+      ],
+      "expected_has_info": true,
+      "category": "药物"
+    },
+    {
+      "id": "C044",
+      "question": "乳头溢脓、胸痛伴高血压，需排查乳腺疾病、主动脉夹层及肥胖相关高血压？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2",
+        "3"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C045",
+      "question": "儿童支原体肺炎合并包皮过长继发感染，应如何协同内科与外科治疗？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2"
+      ],
+      "expected_has_info": true,
+      "category": "治疗"
+    },
+    {
+      "id": "C046",
+      "question": "肛周脓肿、龟头炎和紧急避孕药失效后怀孕，三者分别涉及哪些科室及关键处理原则？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]",
+        "[3]"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C047",
+      "question": "外阴瘙痒伴局部疼痛性丘疹，同时下肢静脉血栓术后仍肿胀，需考虑哪些共病或药物相关不良反应？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C048",
+      "question": "儿童疝气术后出现皮疹、发热和关节痛，是否与血清病性荨麻疹相关？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "1",
+        "2"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C049",
+      "question": "肛周脓肿患者出现夜间心悸、脉搏正常，是否与三尖瓣轻度反流相关？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[1]",
+        "[2]"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    },
+    {
+      "id": "C050",
+      "question": "儿童反复扁桃体炎伴胆囊结石，是否需多科联合评估感染与胆道风险？",
+      "department": null,
+      "expected_keywords": [],
+      "relevant_dialogue_ids": [
+        "[3]",
+        "[2]"
+      ],
+      "expected_has_info": true,
+      "category": "诊断"
+    }
+  ]
+}

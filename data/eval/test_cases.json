@@ -1,0 +1,48 @@
+{
+  "_meta": {
+    "description": "Phase 8 人工评估测试集：30 条问题覆盖 6 个科室 + 跨科室/兜底",
+    "version": "1.0",
+    "created": "2026-08-24",
+    "fields": {
+      "id": "测试用例 ID",
+      "question": "用户问题",
+      "department": "期望科室（null=不限）",
+      "expected_keywords": "答案应包含的关键词（用于自动评估相关性）",
+      "relevant_dialogue_ids": "期望召回的对话 ID（任一命中算召回成功）",
+      "expected_has_info": "true=应有答案；false=应兜底回答'暂无相关信息'",
+      "category": "问题类型"
+    }
+  },
+  "cases": [
+    {"id": "T01", "question": "宝宝支气管炎咳嗽有痰怎么办", "department": "内科", "expected_keywords": ["支气管炎", "消炎", "化痰", "雾化"], "relevant_dialogue_ids": ["IM_090574"], "expected_has_info": true, "category": "治疗"},
+    {"id": "T02", "question": "肠胃炎怎么治疗", "department": "内科", "expected_keywords": ["肠胃炎", "补液", "止泻", "消炎"], "relevant_dialogue_ids": ["IM_011435"], "expected_has_info": true, "category": "治疗"},
+    {"id": "T03", "question": "癫痫发作有哪些治疗方法", "department": "内科", "expected_keywords": ["癫痫", "抗癫痫药", "卡马西平", "脑电图"], "relevant_dialogue_ids": ["IM_032840"], "expected_has_info": true, "category": "治疗"},
+    {"id": "T04", "question": "糖尿病人吃什么能提高胰岛素敏感性", "department": "内科", "expected_keywords": ["糖尿病", "二甲双胍", "罗格列酮", "胰岛素"], "relevant_dialogue_ids": ["IM_164261", "IM_148761", "IM_121479"], "expected_has_info": true, "category": "药物"},
+    {"id": "T05", "question": "肾阳虚前列腺炎如何治疗", "department": "男科", "expected_keywords": ["前列腺炎", "肾阳虚", "温肾", "中药"], "relevant_dialogue_ids": ["AN_060313"], "expected_has_info": true, "category": "治疗"},
+    {"id": "T06", "question": "早泄有哪些治疗方法", "department": "男科", "expected_keywords": ["早泄", "5-羟色胺", "帕罗西汀", "行为疗法"], "relevant_dialogue_ids": ["AN_032115", "AN_060761"], "expected_has_info": true, "category": "治疗"},
+    {"id": "T07", "question": "遗精尿频腰酸腿软怎么回事", "department": "男科", "expected_keywords": ["遗精", "肾虚", "前列腺", "六味地黄丸"], "relevant_dialogue_ids": ["AN_022448"], "expected_has_info": true, "category": "症状"},
+    {"id": "T08", "question": "男性不育的原因有哪些", "department": "男科", "expected_keywords": ["不育", "无精症", "精索静脉曲张", "精子"], "relevant_dialogue_ids": ["AN_007332", "AN_028813"], "expected_has_info": true, "category": "诊断"},
+    {"id": "T09", "question": "输卵管造影不畅怎么办", "department": "妇产科", "expected_keywords": ["输卵管", "造影", "通液", "腹腔镜"], "relevant_dialogue_ids": ["OB_062837"], "expected_has_info": true, "category": "检查"},
+    {"id": "T10", "question": "坐月子期间乳房胀痛发冷怎么回事", "department": "妇产科", "expected_keywords": ["乳腺炎", "乳房", "通乳", "按摩"], "relevant_dialogue_ids": ["OB_111711"], "expected_has_info": true, "category": "症状"},
+    {"id": "T11", "question": "滴虫性阴道炎的治疗费用是多少", "department": "妇产科", "expected_keywords": ["滴虫", "阴道炎", "甲硝唑", "口服"], "relevant_dialogue_ids": ["OB_027895"], "expected_has_info": true, "category": "治疗"},
+    {"id": "T12", "question": "更年期吃什么药能缓解", "department": "妇产科", "expected_keywords": ["更年期", "雌激素", "谷维素", "激素替代"], "relevant_dialogue_ids": ["OB_046887"], "expected_has_info": true, "category": "药物"},
+    {"id": "T13", "question": "食管癌术后进食困难怎么办", "department": "肿瘤科", "expected_keywords": ["食管癌", "支架", "扩张", "放疗"], "relevant_dialogue_ids": ["ON_040041"], "expected_has_info": true, "category": "治疗"},
+    {"id": "T14", "question": "胰腺癌早期症状有哪些", "department": "肿瘤科", "expected_keywords": ["胰腺癌", "黄疸", "腹痛", "消瘦"], "relevant_dialogue_ids": ["ON_008415"], "expected_has_info": true, "category": "症状"},
+    {"id": "T15", "question": "多发性骨髓瘤骨髓穿刺怎么查", "department": "肿瘤科", "expected_keywords": ["骨髓瘤", "骨髓穿刺", "活检", "浆细胞"], "relevant_dialogue_ids": ["ON_035507"], "expected_has_info": true, "category": "检查"},
+    {"id": "T16", "question": "胃癌是否会传染", "department": "肿瘤科", "expected_keywords": ["胃癌", "传染", "幽门螺杆菌", "遗传"], "relevant_dialogue_ids": ["ON_031934"], "expected_has_info": true, "category": "诊断"},
+    {"id": "T17", "question": "宝宝发烧引起淋巴结肿大怎么办", "department": "儿科", "expected_keywords": ["淋巴结", "发烧", "消炎", "抗感染"], "relevant_dialogue_ids": ["PE_062464"], "expected_has_info": true, "category": "症状"},
+    {"id": "T18", "question": "宝宝呕吐怎么治疗", "department": "儿科", "expected_keywords": ["呕吐", "止吐", "补液", "胃肠"], "relevant_dialogue_ids": ["PE_055774"], "expected_has_info": true, "category": "治疗"},
+    {"id": "T19", "question": "儿童扁桃体炎低烧怎么医治", "department": "儿科", "expected_keywords": ["扁桃体炎", "抗生素", "青霉素", "低烧"], "relevant_dialogue_ids": ["PE_012900", "PE_008835"], "expected_has_info": true, "category": "治疗"},
+    {"id": "T20", "question": "婴幼儿扁桃体发炎有什么表现", "department": "儿科", "expected_keywords": ["扁桃体", "发烧", "咽痛", "咳嗽"], "relevant_dialogue_ids": ["PE_008835", "PE_012900"], "expected_has_info": true, "category": "症状"},
+    {"id": "T21", "question": "癫痫病有哪些好的治疗方法", "department": "外科", "expected_keywords": ["癫痫", "抗癫痫药", "手术", "中医"], "relevant_dialogue_ids": ["SU_064703", "IM_032840"], "expected_has_info": true, "category": "治疗"},
+    {"id": "T22", "question": "包皮手术后疼痛怎么办", "department": "外科", "expected_keywords": ["包皮", "手术", "抗炎", "换药"], "relevant_dialogue_ids": ["SU_020643"], "expected_has_info": true, "category": "治疗"},
+    {"id": "T23", "question": "痔疮便血怎么治疗", "department": "外科", "expected_keywords": ["痔疮", "便血", "马应龙", "手术"], "relevant_dialogue_ids": ["SU_008982"], "expected_has_info": true, "category": "治疗"},
+    {"id": "T24", "question": "胆结石痛如何治疗", "department": "外科", "expected_keywords": ["胆结石", "消炎", "排石", "腹腔镜"], "relevant_dialogue_ids": ["SU_051585"], "expected_has_info": true, "category": "治疗"},
+    {"id": "T25", "question": "糖尿病的治疗方案有哪些", "department": null, "expected_keywords": ["糖尿病", "二甲双胍", "血糖", "胰岛素"], "relevant_dialogue_ids": ["IM_164261", "IM_121479", "IM_148761", "IM_164759"], "expected_has_info": true, "category": "治疗"},
+    {"id": "T26", "question": "什么是 GraphRAG 检索增强生成技术", "department": null, "expected_keywords": [], "relevant_dialogue_ids": [], "expected_has_info": false, "category": "兜底"},
+    {"id": "T27", "question": "新冠后遗症状有哪些", "department": null, "expected_keywords": [], "relevant_dialogue_ids": [], "expected_has_info": false, "category": "兜底"},
+    {"id": "T28", "question": "高血压吃什么药", "department": null, "expected_keywords": ["高血压", "降压药", "硝苯地平", "缬沙坦"], "relevant_dialogue_ids": ["IM_164759"], "expected_has_info": true, "category": "药物"},
+    {"id": "T29", "question": "食道癌贫血如何治疗", "department": null, "expected_keywords": ["贫血", "食道癌", "输血", "补血"], "relevant_dialogue_ids": ["ON_038798"], "expected_has_info": true, "category": "治疗"},
+    {"id": "T30", "question": "骨髓增生异常综合征如何护理", "department": null, "expected_keywords": ["骨髓增生", "贫血", "输血", "护理"], "relevant_dialogue_ids": ["IM_006579"], "expected_has_info": true, "category": "护理"}
+  ]
+}

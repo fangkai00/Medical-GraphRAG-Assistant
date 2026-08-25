@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# 环境与密钥
+.env
+*.local
+config.yaml
+
+# IDE
+.idea/
+.vscode/
+
+# 日志与输出
+outputs/
+*.log
+
+# 处理/抽取产物（保留目录结构，忽略内容）
+data/processed/*
+!data/processed/.gitkeep
+data/extracted/*
+!data/extracted/.gitkeep
+
+# pytest / mypy 缓存
+.pytest_cache/
+.mypy_cache/
+
+# 原始科室数据（体积大/版权，需自行获取；data/eval 评估用例仍保留上传）
+data/Andriatria_男科/
+data/IM_内科/
+data/OAGD_妇产科/
+data/Oncology_肿瘤科/
+data/Pediatric_儿科/
+data/Surgical_外科/
+
+# 参考实现与本地文档（含 project_code_logic.html，本地保留不上传）
+reference/

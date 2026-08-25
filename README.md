@@ -1,0 +1,218 @@
+# GraphRAG 医疗问答系统
+
+[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-0.2+-00acc1.svg)](https://github.com/langchain-ai/langgraph)
+[![LangChain](https://img.shields.io/badge/LangChain-0.2+-purple.svg)](https://python.langchain.com/)
+[![DashScope](https://img.shields.io/badge/DashScope-Qwen-FF6F00.svg)](https://bailian.console.aliyun.com/)
+[![Neo4j](https://img.shields.io/badge/Neo4j-5.20+-008CC1.svg)](https://neo4j.com/)
+[![ChromaDB](https://img.shields.io/badge/ChromaDB-0.5+-FF4136.svg)](https://www.trychroma.com/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.30+-FF4B4B.svg)](https://streamlit.io/)
+[![Leiden](https://img.shields.io/badge/Leiden-0.10+-9B59B6.svg)](https://github.com/vtraag/leidenalg)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+基于 GraphRAG 思路构建的医疗问答 RAG 系统，融合 Neo4j 知识图谱、ChromaDB 向量检索与 BM25 关键词检索三路混合召回，通过 LangGraph 工作流实现"查询改写 → 检索 → 引用生成"的端到端问答。覆盖内科、男科、妇产科、肿瘤科、儿科、外科 6 个科室的真实医患对话数据。
+
+## 核心特性
+
+- **三路混合检索**：图谱（Neo4j 子图）+ 向量（ChromaDB）+ 关键词（rank_bm25 + jieba），RRF 融合（k=60）
+- **三种检索模式**：Local（实体链接 + 1-hop 子图）/ Global（社区摘要召回）/ Auto（双跑择优）
+- **LangGraph 工作流**：查询改写（指代消解）→ 检索 → 生成
+- **生成安全**：强制 `[对话ID]` 引用 + 医疗免责声明 + 知识库外兜底
+- **数据规模**：1915 实体 + 300 对话 + 2182 关系 + 38 社区
+
+## 系统架构
+
+```mermaid
+graph TB
+    subgraph DATA["数据处理 Phase 0-2"]
+        Raw["原始科室数据<br/>6 科室 CSV/TXT"]
+        Clean["清洗 + 采样<br/>300 条对话"]
+        Extract["LLM 实体关系抽取<br/>DashScope qwen-plus"]
+    end
+    subgraph STORE["存储层"]
+        Neo4j[("Neo4j 图谱<br/>1915 实体 · 2182 关系 · 38 社区")]
+        Chroma[("ChromaDB 向量<br/>dialogue + entity + community")]
+    end
+    subgraph RETRIEVE["检索层"]
+        Local["Local Search<br/>实体链接 → 1-hop 子图 → MENTIONS 反查"]
+        Global["Global Search<br/>社区摘要向量召回 → 聚合实体"]
+        BM25["BM25<br/>rank_bm25 + jieba"]
+        RRF["RRF 融合 k=60"]
+    end
+    Gen["答案生成<br/>强制引用 + 免责声明 + 兜底"]
+    UI["CLI / Web Demo<br/>Streamlit"]
+
+    Raw --> Clean --> Extract
+    Extract --> Neo4j
+    Extract --> Chroma
+    Neo4j --> Local
+    Chroma --> Local
+    Chroma --> Global
+    Neo4j --> Global
+    Local --> BM25 --> RRF
+    RRF --> Gen
+    Global --> Gen
+    Gen --> UI
+```
+
+## 端到端流程
+
+```mermaid
+flowchart LR
+    P0["Phase 0<br/>init_project.py<br/>初始化目录与配置"] --> P1["Phase 1<br/>sample.py<br/>清洗 + 每科室采样 50 条"]
+    P1 --> P2["Phase 2<br/>extract.py<br/>LLM 抽取实体关系"]
+    P2 --> P3["Phase 3<br/>build_graph.py<br/>Neo4j 图谱构建"]
+    P2 --> P4["Phase 4<br/>build_vectors.py<br/>ChromaDB 向量化"]
+    P3 --> P5["Phase 5<br/>build_communities.py<br/>Leiden + LLM 摘要"]
+    P4 --> P5b["Phase 5b<br/>社区向量化"]
+    P5 --> P5b
+    P5b --> P6["Phase 6<br/>检索 + 生成"]
+    P6 --> P7["Phase 7<br/>qa.py / web_demo.py<br/>问答 Demo"]
+    P6 --> P8["Phase 8<br/>evaluate.py<br/>200 用例评估"]
+```
+
+## 检索流程（LangGraph 工作流）
+
+```mermaid
+flowchart TD
+    Q["用户问题"] --> RW["查询改写<br/>指代消解 / 上下文承接"]
+    RW --> DISP{"模式分派<br/>auto / local / global"}
+    DISP -->|local| L["Local: 实体链接 Top5<br/>→ 1-hop 子图 → MENTIONS 反查 Dialogue"]
+    DISP -->|global| G["Global: 社区摘要向量召回 Top5<br/>→ 聚合实体 → MENTIONS 反查"]
+    DISP -->|auto| A["同时跑 Local + Global<br/>取 text_chunks 多者"]
+    L --> H["混合检索<br/>向量 + BM25 + RRF"]
+    G --> MERGE["合并去重<br/>图谱通道 ∪ 向量通道"]
+    H --> MERGE
+    A --> MERGE
+    MERGE --> GEN["答案生成<br/>强制 [对话ID] 引用 + 免责声明"]
+    GEN --> OUT["输出答案"]
+```
+
+## 环境要求
+
+- Python 3.10+、Neo4j 5.x（本地 `bolt://localhost:7687`）、DashScope（通义千问）API Key
+- 依赖见 [requirements.txt](requirements.txt)
+
+## 快速启动
+
+```powershell
+# 1. 创建环境并安装依赖
+conda create -n graphrag python=3.10 -y
+conda activate graphrag
+pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+# 2. 填写配置：在 src/config/config.py 顶部填 DASHSCOPE_API_KEY 与 NEO4J_PASSWORD
+#    或复制 config.yaml.example 为 config.yaml 填真实值（已被 .gitignore 忽略）
+
+# 3. 启动 Neo4j（Desktop / Community Server / Docker 任选）
+
+# 4. 完整复现流水线
+python scripts/init_project.py              # Phase 0 初始化
+python scripts/sample.py --per-dept 50      # Phase 1 采样 300 条
+python scripts/extract.py                   # Phase 2 LLM 抽取（约 ¥4）
+python scripts/build_graph.py --clear       # Phase 3 图谱构建
+python scripts/build_vectors.py             # Phase 4 向量化
+python scripts/build_communities.py         # Phase 5 社区检测 + 摘要
+```
+
+## 使用方式
+
+```powershell
+# CLI 单次问答
+python scripts/qa.py "糖尿病的治疗方案"
+python scripts/qa.py "孕妇高血压怎么办" --dept 妇产科
+python scripts/qa.py "什么疾病适合透析" --mode global   # auto(默认)/local/global
+
+# CLI 交互式
+python scripts/qa.py --interactive
+
+# Web 界面（Streamlit）
+streamlit run scripts/web_demo.py
+
+# 评估（200 用例，ID + LLM 语义双轨）
+python scripts/evaluate.py
+```
+
+输出含：检索模式、命中上下文数、涉及实体、`[对话ID]` 来源标注、医疗免责声明、引用详情。
+
+## 检索模式
+
+| 模式 | 流程 | 适用 |
+|---|---|---|
+| **Local** | 实体链接 Top5 → 1-hop 子图 + 关系三元组 → MENTIONS 反查 Dialogue → 向量/BM25/hybrid 召回 | 具体单主题问题 |
+| **Global** | 社区摘要向量召回 Top5 → 聚合社区实体 → MENTIONS 反查 Dialogue | 宏观/主题类问题 |
+| **Auto** | 同时跑 Local + Global，取 `text_chunks` 更多者 | 不确定问题类型 |
+
+- **混合检索（hybrid，默认）**：向量 + BM25 各取 Top-K，RRF 融合 `score(d) = Σ 1/(k + rank_i(d))`，k=60
+- **检索模式配置**：`LOCAL_DIALOGUE_MODE`（vector/bm25/hybrid）、`TOP_K_VECTOR=20`、`COMMUNITY_TOP_K=5`
+
+## 项目截图
+
+### Neo4j 知识图谱界面
+
+![Neo4j 知识图谱界面](Neo4j知识图谱界面.png)
+
+### 检索模式展示
+
+![检索模式展示](示例1：展示检索模式.png)
+
+### 页面问答与上下文指代消解
+
+![页面问答与上下文指代消解](示例2：展示页面问答及上下文指代消解等.png)
+
+## 评估结果
+
+测试集 200 条用例（6 科室 × 25 + 跨科室 50），ID 严格匹配 + LLM 语义双轨评估。
+
+| 指标 | 结果 |
+|---|---|
+| 语义相关率（LLM 评估，high/medium） | 169/200 = **84.5%** |
+| 免责声明率 | 200/200 = **100%** |
+| 平均综合分（1-5） | **3.46** |
+| 答案有依据率 | 113/200 = 56.5% |
+| 幻觉率 | 55/200 = 27.5% |
+
+按科室分组（语义相关率）：
+
+| 科室 | 用例数 | 语义相关率 | 平均分 |
+|---|---|---|---|
+| 男科 | 25 | 23/25 (92%) | 3.96 |
+| 外科 | 25 | 23/25 (92%) | 3.88 |
+| 儿科 | 25 | 23/25 (92%) | 3.12 |
+| 肿瘤科 | 25 | 23/25 (92%) | 2.92 |
+| 内科 | 25 | 22/25 (88%) | 3.60 |
+| 妇产科 | 25 | 19/25 (76%) | 3.52 |
+| 跨科室 | 50 | 36/50 (72%) | 3.32 |
+
+> 评估报告本地生成于 `outputs/`（已被 .gitignore 忽略），可用 `python scripts/evaluate.py` 重新生成。
+
+## 目录结构
+
+```
+data/                数据：raw(6科室) / processed(采样) / extracted(抽取产物) / eval(测试集)
+                       注：raw 与 processed 已 .gitignore 忽略，需自行采样生成
+src/
+  config/            配置与日志
+  data/              数据加载与采样
+  extraction/        LLM 实体关系抽取（LangGraph 工作流）
+  graph/             Neo4j 操作 + Leiden 社区检测
+  indexing/          Embedder + ChromaDB（FAISS 备用）
+  retrieval/         Local/Global Search + BM25 + RRF + dispatcher 分派
+  generation/        答案生成（强制引用 + 免责声明）
+  workflow/          LangGraph 工作流（rewrite → retrieve → generate）
+scripts/             一键脚本：init/sample/extract/build_graph/build_vectors/build_communities/qa/evaluate/web_demo
+prompts/             Prompt 模板（extraction/retrieval/generation/rewrite）
+outputs/             日志 + ChromaDB 持久化 + 评估报告（.gitignore 忽略，可重新生成）
+```
+
+## 已知限制
+
+1. **样本规模小**：仅 300 条采样对话（每科室 50 条），跨科室问题相关率 72%
+2. **未做 LLM 重排**：仅 RRF 融合，未加 cross-encoder/LLM rerank 层
+3. **单层社区摘要**：Leiden 单层 38 社区，未做层级 Map-Reduce 摘要
+4. **幻觉率 27.5%**：LLM 生成未严格约束于召回内容，部分答案存在虚构引用或用药建议
+5. **Auto 模式为数量启发式**：取 text_chunks 更多者，未做查询类型智能识别
+
+## 免责声明
+
+本系统仅供学习与信息检索用途，回答不能替代专业医生诊断，请及时就医。

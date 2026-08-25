@@ -1,0 +1,38 @@
+# ============================================================
+# GraphRAG 医疗问答系统配置文件
+# 复制本文件为 config.yaml 并填写真实值；config.yaml 已在 .gitignore 中
+# ============================================================
+
+# ---- DashScope（通义千问）API 配置 ----
+dashscope:
+  api_key: "sk-在此填写你的DashScope密钥"   # 必填
+  llm_model: "qwen-plus"                   # 抽取/生成用 LLM
+  embedding_model: "text-embedding-v3"     # 向量化模型
+  embedding_dimension: 1024                # 可选 1024 或 768
+
+# ---- Neo4j 图数据库 ----
+neo4j:
+  uri: "bolt://localhost:7687"
+  user: "neo4j"
+  password: "在此填写Neo4j密码"             # 必填
+
+# ---- 检索 / 生成参数 ----
+retrieval:
+  top_k_vector: 10        # 向量召回数
+  top_k_graph: 10         # 图谱召回数
+  chunk_max_chars: 600    # 单条 QA 分块字符上限
+
+# ---- 数据清洗参数 ----
+cleaning:
+  min_ask_len: 5
+  min_answer_len: 10
+  garbage_ratio_threshold: 0.3
+
+# ---- 采样参数 ----
+sampling:
+  target: 50000
+  min_per_dept: 3000
+  seed: 42
+  quality_ask_range: [10, 500]
+  quality_answer_range: [30, 2000]
+  output_name: "medical_dialogues_sampled.jsonl"
