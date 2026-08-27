@@ -10,11 +10,11 @@
 [![Leiden](https://img.shields.io/badge/Leiden-0.10+-9B59B6.svg)](https://github.com/vtraag/leidenalg)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-基于 GraphRAG 思路构建的医疗问答 RAG 系统，融合 Neo4j 知识图谱、ChromaDB 向量检索与 BM25 关键词检索三路混合召回，通过 LangGraph 工作流实现"查询改写 → 检索 → 引用生成"的端到端问答。覆盖内科、男科、妇产科、肿瘤科、儿科、外科 6 个科室的真实医患对话数据。
+基于 GraphRAG 思路构建的医疗问答 RAG 系统，采用双层混合检索——Dialogue 层向量（ChromaDB）+ BM25 经 RRF 融合，Local Search 层再与 Neo4j 图谱通道 max 合并去重，通过 LangGraph 工作流实现"查询改写 → 检索 → 引用生成"的端到端问答。覆盖内科、男科、妇产科、肿瘤科、儿科、外科 6 个科室的医患对话数据。
 
 ## 核心特性
 
-- **三路混合检索**：图谱（Neo4j 子图）+ 向量（ChromaDB）+ 关键词（rank_bm25 + jieba），RRF 融合（k=60）
+- **双层混合检索**：Layer 1 向量（ChromaDB）+ BM25（rank_bm25 + jieba）→ RRF 融合（k = RRF_K）；Layer 2 图谱通道（Neo4j 子图，score=0.5 占位）∪ Layer 1 → max 合并去重。图谱通道无相关性分，不入 RRF
 - **三种检索模式**：Local（实体链接 + 1-hop 子图）/ Global（社区摘要召回）/ Auto（双跑择优）
 - **LangGraph 工作流**：查询改写（指代消解）→ 检索 → 生成
 - **生成安全**：强制 `[对话ID]` 引用 + 医疗免责声明 + 知识库外兜底
@@ -33,11 +33,9 @@ graph TB
         Neo4j[("Neo4j 图谱<br/>1915 实体 · 2182 关系 · 38 社区")]
         Chroma[("ChromaDB 向量<br/>dialogue + entity + community")]
     end
-    subgraph RETRIEVE["检索层"]
-        Local["Local Search<br/>实体链接 → 1-hop 子图 → MENTIONS 反查"]
+    subgraph RETRIEVE["检索层（双层混合）"]
+        Local["Local Search<br/>图谱通道 ∪ (向量+BM25 RRF 融合)"]
         Global["Global Search<br/>社区摘要向量召回 → 聚合实体"]
-        BM25["BM25<br/>rank_bm25 + jieba"]
-        RRF["RRF 融合 k=60"]
     end
     Gen["答案生成<br/>强制引用 + 免责声明 + 兜底"]
     UI["CLI / Web Demo<br/>Streamlit"]
@@ -49,8 +47,7 @@ graph TB
     Chroma --> Local
     Chroma --> Global
     Neo4j --> Global
-    Local --> BM25 --> RRF
-    RRF --> Gen
+    Local --> Gen
     Global --> Gen
     Gen --> UI
 ```
@@ -76,15 +73,29 @@ flowchart LR
 ```mermaid
 flowchart TD
     Q["用户问题"] --> RW["查询改写<br/>指代消解 / 上下文承接"]
-    RW --> DISP{"模式分派<br/>auto / local / global"}
-    DISP -->|local| L["Local: 实体链接 Top5<br/>→ 1-hop 子图 → MENTIONS 反查 Dialogue"]
-    DISP -->|global| G["Global: 社区摘要向量召回 Top5<br/>→ 聚合实体 → MENTIONS 反查"]
-    DISP -->|auto| A["同时跑 Local + Global<br/>取 text_chunks 多者"]
-    L --> H["混合检索<br/>向量 + BM25 + RRF"]
-    G --> MERGE["合并去重<br/>图谱通道 ∪ 向量通道"]
-    H --> MERGE
-    A --> MERGE
-    MERGE --> GEN["答案生成<br/>强制 [对话ID] 引用 + 免责声明"]
+    RW --> DISP{"模式分派<br/>local / global / auto（auto = local + global 双跑）"}
+
+    DISP -->|local| LOCAL["Local Search 编排（双层混合）"]
+    DISP -->|global| G["Global Search<br/>社区摘要召回 → 聚合实体 → MENTIONS 反查"]
+
+    subgraph L1["Layer 1 · Dialogue 层 RRF 融合（向量 + BM25 同尺度）"]
+        V["向量召回<br/>ChromaDB · Top-K"] --> RRF["RRF 融合<br/>score = Σ 1/(k+rank)<br/>k = RRF_K = 60"]
+        BM["BM25 召回<br/>rank_bm25 + jieba · Top-K"] --> RRF
+        RRF --> HY["hybrid Dialogue 列表<br/>（带 RRF 相关性分）"]
+    end
+
+    GRAPH["图谱通道<br/>实体链接 → 1-hop 子图 → MENTIONS 反查<br/>score = 0.5 占位（仅表命中，无相关性分 → 不入 RRF）"]
+
+    subgraph L2["Layer 2 · Local Search 层 max 合并去重（跨尺度占位）"]
+        HY --> MERGE["max 合并去重<br/>重合取 max(score)<br/>不重合各保留"]
+        GRAPH --> MERGE
+        MERGE --> CHUNKS["text_chunks<br/>source: graph / vector / both"]
+    end
+
+    LOCAL --> L1
+    LOCAL --> GRAPH
+    CHUNKS --> GEN["答案生成<br/>强制 [对话ID] 引用 + 免责声明 + 兜底"]
+    G --> GEN
     GEN --> OUT["输出答案"]
 ```
 

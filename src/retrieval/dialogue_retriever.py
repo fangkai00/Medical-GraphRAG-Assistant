@@ -38,7 +38,7 @@ def _rrf_fuse(
 ) -> list[dict[str, Any]]:
     """Reciprocal Rank Fusion：score(d) = Σ 1/(k + rank_i(d))。
 
-    将多路召回结果按排名融合到统一分数，k 通常取 60。
+    将多路召回结果按排名融合到统一分数，k 由 config.RRF_K 控制（默认 60）。
     """
     scores: dict[str, float] = {}
     meta: dict[str, dict[str, Any]] = {}
@@ -89,5 +89,5 @@ def retrieve_dialogues(
     if mode == "hybrid":
         vec = _vector_retrieve(query, top_k)
         bm = _bm25_retrieve(query, top_k)
-        return _rrf_fuse(vec, bm, k=60, top_k=top_k)
+        return _rrf_fuse(vec, bm, k=config.RRF_K, top_k=top_k)
     raise ValueError(f"未知 LOCAL_DIALOGUE_MODE: {mode}（应为 vector/bm25/hybrid）")

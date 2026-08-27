@@ -34,6 +34,7 @@ NEO4J_PASSWORD = "在此填写Neo4j密码"
 TOP_K_VECTOR = 20            # 召回数：10→20，让相关 chunk 更可能进入 LLM 上下文
 TOP_K_GRAPH = 10
 CHUNK_MAX_CHARS = 600
+RRF_K = 60                   # RRF 融合常数（score = Σ 1/(k+rank)），越大对排名差距越不敏感
 
 # Phase 5：社区检测与 Local/Global Search
 COMMUNITY_MIN_SIZE = 3        # 小于此实体数的社区丢弃（不值得摘要）
@@ -65,7 +66,7 @@ def _load_yaml_overrides(yaml_path: Path | None = None) -> None:
     """
     global DASHSCOPE_API_KEY, DASHSCOPE_LLM_MODEL, DASHSCOPE_EMBEDDING_MODEL, EMBEDDING_DIMENSION
     global NEO4J_URI, NEO4J_USER, NEO4J_PASSWORD
-    global TOP_K_VECTOR, TOP_K_GRAPH, CHUNK_MAX_CHARS
+    global TOP_K_VECTOR, TOP_K_GRAPH, CHUNK_MAX_CHARS, RRF_K
     global COMMUNITY_MIN_SIZE, COMMUNITY_TOP_K, LOCAL_ENTITY_TOP_K, LOCAL_DIALOGUE_MODE
     global MIN_ASK_LEN, MIN_ANSWER_LEN, GARBAGE_RATIO_THRESHOLD
     global SAMPLE_TARGET, SAMPLE_MIN_PER_DEPT, SAMPLE_SEED
@@ -110,6 +111,8 @@ def _load_yaml_overrides(yaml_path: Path | None = None) -> None:
         TOP_K_GRAPH = int(ret["top_k_graph"])
     if "chunk_max_chars" in ret:
         CHUNK_MAX_CHARS = int(ret["chunk_max_chars"])
+    if "rrf_k" in ret:
+        RRF_K = int(ret["rrf_k"])
     if "community_min_size" in ret:
         COMMUNITY_MIN_SIZE = int(ret["community_min_size"])
     if "community_top_k" in ret:

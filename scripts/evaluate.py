@@ -217,6 +217,52 @@ def _evaluate_one(case: dict, result: dict, gen: dict, llm) -> dict:
     return row
 
 
+def _is_bad_case(r: dict) -> bool:
+    """badcase 判定：LLM 评分 ≤2 或存在幻觉（与报告"待改进用例"口径一致）。"""
+    try:
+        sc = r.get("score", 5)
+        sc = float(sc) if sc is not None else 5.0
+    except (TypeError, ValueError):
+        sc = 5.0
+    return sc <= 2 or bool(r.get("hallucination"))
+
+
+# CSV 中需还原为 bool 的字段（写入时为 True/False 字符串）
+_CSV_BOOL_FIELDS = {
+    "recall_hit", "citation_hit", "has_disclaimer", "fallback_correct_id",
+    "hallucination_risk_id", "grounded", "hallucination",
+    "fallback_correct_llm", "parse_failed",
+}
+# 真实 LLM 语义评估产出的 relevance 取值（用于区分 has_llm / --no-llm 运行）
+_LLM_RELEVANCE_VALUES = {"high", "medium", "low", "none"}
+
+
+def _load_rows_from_csv(csv_path: Path) -> tuple[list[dict], bool]:
+    """从已有评估结果 CSV 重新加载 rows（用于 --regenerate）。
+
+    将 CSV 字符串字段还原为 _build_report 所需的 bool/int 类型；
+    同时推断 has_llm（是否存在真实 LLM 语义评估，而非 --no-llm 的默认占位值）。
+    """
+    rows: list[dict] = []
+    has_llm = False
+    with open(csv_path, "r", encoding="utf-8-sig", newline="") as f:
+        for raw in csv.DictReader(f):
+            # 剥离 BOM 前缀（utf-8-sig 已去 BOM，但首字段名可能仍残留 \ufeff）
+            r = {k.lstrip("\ufeff"): v for k, v in raw.items()}
+            for k in _CSV_BOOL_FIELDS:
+                if k in r:
+                    r[k] = str(r[k]).strip().lower() in ("true", "1", "yes", "t", "✓")
+            if r.get("score") not in (None, ""):
+                try:
+                    r["score"] = int(float(r["score"]))
+                except (TypeError, ValueError):
+                    r["score"] = 0
+            if str(r.get("relevance", "")).strip().lower() in _LLM_RELEVANCE_VALUES:
+                has_llm = True
+            rows.append(r)
+    return rows, has_llm
+
+
 def _build_report(rows: list[dict], cases_count: int, has_llm: bool) -> str:
     """生成 Markdown 汇总报告。"""
     total = len(rows)
@@ -316,6 +362,46 @@ def _build_report(rows: list[dict], cases_count: int, has_llm: bool) -> str:
                 f"{fb}/{len(rs)} ({fb/len(rs):.0%}) | {ha}/{len(rs)} ({ha/len(rs):.0%}) |"
             )
 
+    # 按检索模式分组
+    lines.extend(["", "## 按检索模式分组", ""])
+    if has_llm:
+        lines.append("| 模式 | 用例数 | ID召回率 | ID引用率 | 语义相关率 | 有依据率 | 幻觉率 | 平均分 | badcase数 |")
+        lines.append("|---|---|---|---|---|---|---|---|---|")
+    else:
+        lines.append("| 模式 | 用例数 | ID召回率 | ID引用率 | 兜底正确 | 幻觉风险 |")
+        lines.append("|---|---|---|---|---|---|")
+
+    by_mode: dict[str, list[dict]] = {}
+    for r in rows:
+        m = r["mode"] or "未知"
+        by_mode.setdefault(m, []).append(r)
+    for mode in sorted(by_mode):
+        rs = by_mode[mode]
+        rc = sum(1 for r in rs if r["recall_hit"])
+        cc = sum(1 for r in rs if r["citation_hit"])
+        if has_llm:
+            valid = [r for r in rs if not r.get("parse_failed", False)]
+            vn = len(valid) if valid else 1
+            rel = sum(1 for r in valid if r["relevance"] in {"high", "medium"})
+            gr = sum(1 for r in valid if r["grounded"])
+            ha = sum(1 for r in valid if r["hallucination"])
+            sc = sum(r["score"] for r in valid) / vn if valid else 0
+            n_bad = sum(1 for r in rs if _is_bad_case(r))
+            lines.append(
+                f"| {mode} | {len(rs)} | {rc}/{len(rs)} ({rc/len(rs):.0%}) | "
+                f"{cc}/{len(rs)} ({cc/len(rs):.0%}) | "
+                f"{rel}/{vn} ({rel/vn:.0%}) | {gr}/{vn} ({gr/vn:.0%}) | "
+                f"{ha}/{vn} ({ha/vn:.0%}) | {sc:.2f} | {n_bad} ({n_bad/len(rs):.1%}) |"
+            )
+        else:
+            fb = sum(1 for r in rs if r["fallback_correct_id"])
+            ha = sum(1 for r in rs if r["hallucination_risk_id"])
+            lines.append(
+                f"| {mode} | {len(rs)} | {rc}/{len(rs)} ({rc/len(rs):.0%}) | "
+                f"{cc}/{len(rs)} ({cc/len(rs):.0%}) | "
+                f"{fb}/{len(rs)} ({fb/len(rs):.0%}) | {ha}/{len(rs)} ({ha/len(rs):.0%}) |"
+            )
+
     # 用例明细
     lines.extend(["", "## 用例明细", ""])
     if has_llm:
@@ -348,21 +434,44 @@ def _build_report(rows: list[dict], cases_count: int, has_llm: bool) -> str:
 
     # 失败用例（LLM 评估为低分或幻觉）
     if has_llm:
-        bad = [r for r in rows if r.get("score", 5) <= 2 or r.get("hallucination")]
+        bad = [r for r in rows if _is_bad_case(r)]
         if bad:
+            # 按模式分组
+            bad_by_mode: dict[str, list[dict]] = {}
+            for r in bad:
+                bad_by_mode.setdefault(r["mode"] or "未知", []).append(r)
+
+            # 错误类型汇总（同一用例可命中多类）
+            n_hal = sum(1 for r in bad if r.get("hallucination"))
+            n_no_recall = sum(1 for r in bad if not r["recall_hit"])
+            n_no_cite = sum(1 for r in bad if not r["citation_hit"])
+            n_low_rel = sum(1 for r in bad if r.get("relevance", "") in {"low", "none"})
+
+            mode_summary = "、".join(
+                f"{m} {len(rs)}（占该模式 {len(rs)/len(by_mode.get(m, rs)):.1%}）"
+                for m, rs in sorted(bad_by_mode.items())
+            )
             lines.extend([
                 "",
                 "## 待改进用例（LLM 评分 ≤2 或有幻觉）",
                 "",
+                f"> 共 {len(bad)} 条 badcase。按模式：{mode_summary}。",
+                f"> 按错误类型（同一用例可命中多类）：幻觉 {n_hal}、召回失败 {n_no_recall}、引用失败 {n_no_cite}、低相关 {n_low_rel}。",
+                "",
             ])
-            for r in bad[:20]:  # 最多展示 20 条
-                lines.append(f"### {r['case_id']} {r['question']}")
-                lines.append(f"- 科室：{r['department'] or '跨科室'} | 模式：{r['mode']}")
-                lines.append(f"- ID 指标：召回 {'✓' if r['recall_hit'] else '✗'} | 引用 {'✓' if r['citation_hit'] else '✗'}")
-                lines.append(f"- LLM 评估：相关={r.get('relevance')} 有依据={r.get('grounded')} 幻觉={r.get('hallucination')} 分={r.get('score')}")
-                lines.append(f"- 理由：{r.get('reason', '')}")
-                lines.append(f"- 答案预览：{r['answer_preview']}...")
+            # 按模式分组列出全部 badcase（不再截断 20 条）
+            for mode in sorted(bad_by_mode):
+                rs = bad_by_mode[mode]
+                lines.append(f"### {mode} 模式 badcase（{len(rs)} 条）")
                 lines.append("")
+                for r in rs:
+                    lines.append(f"#### {r['case_id']} {r['question']}")
+                    lines.append(f"- 科室：{r['department'] or '跨科室'} | 模式：{r['mode']}")
+                    lines.append(f"- ID 指标：召回 {'✓' if r['recall_hit'] else '✗'} | 引用 {'✓' if r['citation_hit'] else '✗'}")
+                    lines.append(f"- LLM 评估：相关={r.get('relevance')} 有依据={r.get('grounded')} 幻觉={r.get('hallucination')} 分={r.get('score')}")
+                    lines.append(f"- 理由：{r.get('reason', '')}")
+                    lines.append(f"- 答案预览：{r['answer_preview']}...")
+                    lines.append("")
 
     return "\n".join(lines)
 
@@ -377,7 +486,47 @@ def main() -> None:
                         help="跳过 LLM 语义评估（只跑 ID 指标，省成本）")
     parser.add_argument("--limit", type=int, help="只跑前 N 条（调试）")
     parser.add_argument("--case", help="只跑指定用例 ID（如 T04）")
+    parser.add_argument(
+        "--regenerate", metavar="CSV",
+        help="不从测试集重跑链路，直接基于已有 CSV 结果重新渲染报告"
+             "（不调用 LLM/Neo4j，零成本，适合只更新报告格式）",
+    )
     args = parser.parse_args()
+
+    # --regenerate：仅从已有 CSV 重新渲染报告，跳过整条 QA + LLM 评估链路
+    if args.regenerate:
+        csv_p = Path(args.regenerate)
+        if not csv_p.exists():
+            logger.error(f"CSV 不存在：{csv_p}")
+            sys.exit(1)
+        rows, has_llm = _load_rows_from_csv(csv_p)
+        # 尝试取 testset 总数（若文件存在），否则用 CSV 行数
+        cases_count = len(rows)
+        test_path = EVAL_DIR / args.testset
+        if test_path.exists():
+            try:
+                with open(test_path, "r", encoding="utf-8") as f:
+                    cases_count = len(json.load(f)["cases"])
+            except Exception:  # noqa: BLE001
+                pass
+        # 输出报告路径：eval_results_X.csv -> eval_report_X.md（与正常运行一致）
+        stem = csv_p.stem
+        if stem.startswith("eval_results_"):
+            stem = stem[len("eval_results_"):]
+        report_path = config.OUTPUTS_DIR / f"eval_report_{stem}.md"
+        config.OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
+        report = _build_report(rows, cases_count, has_llm)
+        with open(report_path, "w", encoding="utf-8") as f:
+            f.write(report)
+        logger.info(
+            f"报告已从 CSV 重新渲染：{report_path}"
+            f"（has_llm={has_llm}, {len(rows)} 条用例）"
+        )
+        # 终端打印摘要（不含明细）
+        print("\n" + "=" * 60)
+        print(report.split("## 用例明细")[0])
+        print("=" * 60)
+        return
 
     test_path = EVAL_DIR / args.testset
     stem = Path(args.testset).stem
