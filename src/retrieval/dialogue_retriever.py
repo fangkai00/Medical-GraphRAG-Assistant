@@ -66,6 +66,7 @@ def retrieve_dialogues(
     query: str,
     top_k: int | None = None,
     mode: str | None = None,
+    rrf_k: int | None = None,
 ) -> list[dict[str, Any]]:
     """Dialogue 召回统一入口。
 
@@ -73,6 +74,8 @@ def retrieve_dialogues(
         query: 用户查询
         top_k: 召回数，默认 config.TOP_K_VECTOR
         mode: "vector" / "bm25" / "hybrid"，默认 config.LOCAL_DIALOGUE_MODE
+        rrf_k: RRF 平滑常数（仅 hybrid 生效）。默认 None 走 config.RRF_K；
+            传整数则覆盖，用于参数扫描找最优 k
 
     Returns:
         list of dict，每项含 id / dialogue_id / full_text / department / score / source
@@ -81,6 +84,8 @@ def retrieve_dialogues(
         top_k = config.TOP_K_VECTOR
     if mode is None:
         mode = config.LOCAL_DIALOGUE_MODE
+    if rrf_k is None:
+        rrf_k = config.RRF_K
 
     if mode == "vector":
         return _vector_retrieve(query, top_k)
@@ -89,5 +94,5 @@ def retrieve_dialogues(
     if mode == "hybrid":
         vec = _vector_retrieve(query, top_k)
         bm = _bm25_retrieve(query, top_k)
-        return _rrf_fuse(vec, bm, k=config.RRF_K, top_k=top_k)
+        return _rrf_fuse(vec, bm, k=rrf_k, top_k=top_k)
     raise ValueError(f"未知 LOCAL_DIALOGUE_MODE: {mode}（应为 vector/bm25/hybrid）")

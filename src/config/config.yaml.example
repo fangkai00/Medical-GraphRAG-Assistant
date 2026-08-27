@@ -21,6 +21,7 @@ retrieval:
   top_k_vector: 10        # 向量召回数
   top_k_graph: 10         # 图谱召回数
   chunk_max_chars: 600    # 单条 QA 分块字符上限
+  rrf_k: 60               # RRF 融合常数（score = Σ 1/(k+rank)），越大对排名差距越不敏感
 
 # ---- 数据清洗参数 ----
 cleaning:

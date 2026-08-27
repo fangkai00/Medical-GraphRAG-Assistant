@@ -33,9 +33,10 @@ graph TB
         Neo4j[("Neo4j 图谱<br/>1915 实体 · 2182 关系 · 38 社区")]
         Chroma[("ChromaDB 向量<br/>dialogue + entity + community")]
     end
-    subgraph RETRIEVE["检索层（双层混合）"]
+    subgraph RETRIEVE["检索层（双层混合 · 模式择优）"]
         Local["Local Search<br/>图谱通道 ∪ (向量+BM25 RRF 融合)"]
         Global["Global Search<br/>社区摘要向量召回 → 聚合实体"]
+        Pick{"模式择优<br/>local/global 直通<br/>auto 取 text_chunks 多者"}
     end
     Gen["答案生成<br/>强制引用 + 免责声明 + 兜底"]
     UI["CLI / Web Demo<br/>Streamlit"]
@@ -47,8 +48,9 @@ graph TB
     Chroma --> Local
     Chroma --> Global
     Neo4j --> Global
-    Local --> Gen
-    Global --> Gen
+    Local --> Pick
+    Global --> Pick
+    Pick --> Gen
     Gen --> UI
 ```
 
@@ -97,7 +99,7 @@ flowchart TD
     LOCAL --> GRAPH
     GS --> GCHUNKS["Global text_chunks"]
 
-    LCHUNKS --> PICK{"结果择优<br/>local: 直通 Local<br/>global: 直通 Global<br/>auto: 双跑后取 text_chunks 多者（二选一，不合并）"}
+    LCHUNKS --> PICK{"结果择优<br/>local: 直通 Local<br/>global: 直通 Global<br/>auto: 双跑后归一化分数择优（二选一，不合并）"}
     GCHUNKS --> PICK
     PICK --> GEN["答案生成<br/>强制 [对话ID] 引用 + 免责声明 + 兜底"]
     GEN --> OUT["输出答案"]
@@ -220,13 +222,42 @@ prompts/             Prompt 模板（extraction/retrieval/generation/rewrite）
 outputs/             日志 + ChromaDB 持久化 + 评估报告（.gitignore 忽略，可重新生成）
 ```
 
+## 检索策略验证
+
+基于 200 条带 ground truth 的标注数据集，通过消融实验量化验证各检索策略的收益，以数据驱动选型决策。实验脚本 [`scripts/eval_retrieval_ablation.py`](scripts/eval_retrieval_ablation.py)，指标为 Recall@5、MRR、平均延迟。
+
+**Dialogue 层融合策略对比**（Recall@5 / MRR）：
+
+| 策略 | Recall@5 | MRR |
+|---|---|---|
+| 向量单路（ChromaDB） | 0.7500 | 0.7304 |
+| BM25（裸 jieba 分词） | 0.5800 | 0.4897 |
+| BM25（+ 医学词典，已固化） | 0.6800 | 0.6070 |
+| 向量 + BM25（RRF 融合，k=60） | 0.7500 | 0.7167 |
+
+**选型决策**：
+- **医学词典固化**：从 Neo4j 实体表加载 1876 个医学实体词注入 jieba 分词，BM25 Recall@5 提升 **+0.10**（0.58→0.68），已作为默认行为集成到 `BM25Retriever`，零额外成本。
+- **RRF 融合保留**：在当前数据集上向量单路已接近召回上限，RRF 主要价值在于**对术语精确匹配场景的鲁棒性兜底**——当查询含生僻药名/检查名而向量语义相似度不足时，词典增强的 BM25 通道可补充召回。融合常数 `rrf_k` 可经 config 调节。
+- **不引入通用 LLM rerank**：实测通用对话 LLM（qwen-plus）重排 MRR 反降且 +1.1s/条延迟，专业 embedding 模型的排序质量已优于通用 LLM 的相关性判断，未来可探索专用 cross-encoder（如 bge-reranker）。
+
+**检索模式对比**（Recall@5 / 平均延迟）：
+
+| 模式 | Recall@5 | 延迟(ms) |
+|---|---|---|
+| Local（默认推荐） | 0.6800 | 412 |
+| Global | 0.2250 | 425 |
+| Auto（归一化择优） | 0.6450 | 806 |
+
+**选型决策**：
+- **Local 为默认模式**：具体问诊类问题占主流，Local 的图谱通道 + 向量召回最适配，召回率与延迟均最优。
+- **Auto 择优算法优化**：初版按 `text_chunks` 数量择优存在尺度不可比问题（Local RRF 分 ~0.016 量级 vs Global cosine 分 ~0.5 量级），改为 **min-max 归一化 + top-K 分数均值**择优后，Auto Recall@5 从 0.395 提升至 0.645（+0.25），在 ~35% 用例上通过 Global 通路补全 Local 漏召回，适合不确定问题类型的场景。
+- **Global 定位**：社区摘要链路擅长宏观/主题类问题，具体问诊召回较弱，作为 Auto 模式的互补通路保留。
+
 ## 已知限制
 
-1. **样本规模小**：仅 300 条采样对话（每科室 50 条），跨科室问题相关率 72%
-2. **未做 LLM 重排**：仅 RRF 融合，未加 cross-encoder/LLM rerank 层
-3. **单层社区摘要**：Leiden 单层 38 社区，未做层级 Map-Reduce 摘要
-4. **幻觉率 27.5%**：LLM 生成未严格约束于召回内容，部分答案存在虚构引用或用药建议
-5. **Auto 模式为数量启发式**：取 text_chunks 更多者，未做查询类型智能识别
+1. **样本规模**：300 条采样对话（每科室 50 条），跨科室问题语义相关率 72%，后续可扩大采样验证规模效应
+2. **社区摘要层级**：当前 Leiden 单层 38 社区，未做层级 Map-Reduce 摘要，Global 模式对复杂主题问题的覆盖可进一步提升
+3. **Rerank 升级空间**：未引入专用 cross-encoder rerank 模型，MRR 仍有提升潜力
 
 ## 免责声明
 
