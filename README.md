@@ -73,10 +73,11 @@ flowchart LR
 ```mermaid
 flowchart TD
     Q["用户问题"] --> RW["查询改写<br/>指代消解 / 上下文承接"]
-    RW --> DISP{"模式分派<br/>local / global / auto（auto = local + global 双跑）"}
+    RW --> DISP{"模式分派<br/>local / global / auto"}
 
     DISP -->|local| LOCAL["Local Search 编排（双层混合）"]
-    DISP -->|global| G["Global Search<br/>社区摘要召回 → 聚合实体 → MENTIONS 反查"]
+    DISP -->|global| GS["Global Search<br/>社区摘要召回 → 聚合实体 → MENTIONS 反查"]
+    DISP -->|auto| PICK
 
     subgraph L1["Layer 1 · Dialogue 层 RRF 融合（向量 + BM25 同尺度）"]
         V["向量召回<br/>ChromaDB · Top-K"] --> RRF["RRF 融合<br/>score = Σ 1/(k+rank)<br/>k = RRF_K = 60"]
@@ -84,18 +85,21 @@ flowchart TD
         RRF --> HY["hybrid Dialogue 列表<br/>（带 RRF 相关性分）"]
     end
 
-    GRAPH["图谱通道<br/>实体链接 → 1-hop 子图 → MENTIONS 反查<br/>score = 0.5 占位（仅表命中，无相关性分 → 不入 RRF）"]
+    GRAPH["图谱通道<br/>实体链接 → 1-hop 子图 → MENTIONS 反查<br/>score = 0.5 占位（无相关性分 → 不入 RRF）"]
 
-    subgraph L2["Layer 2 · Local Search 层 max 合并去重（跨尺度占位）"]
-        HY --> MERGE["max 合并去重<br/>重合取 max(score)<br/>不重合各保留"]
+    subgraph L2["Layer 2 · Local Search 层 max 合并去重"]
+        HY --> MERGE["max 合并去重<br/>重合取 max(score)"]
         GRAPH --> MERGE
-        MERGE --> CHUNKS["text_chunks<br/>source: graph / vector / both"]
+        MERGE --> LCHUNKS["Local text_chunks"]
     end
 
     LOCAL --> L1
     LOCAL --> GRAPH
-    CHUNKS --> GEN["答案生成<br/>强制 [对话ID] 引用 + 免责声明 + 兜底"]
-    G --> GEN
+    GS --> GCHUNKS["Global text_chunks"]
+
+    LCHUNKS --> PICK{"结果择优<br/>local: 直通 Local<br/>global: 直通 Global<br/>auto: 双跑后取 text_chunks 多者（二选一，不合并）"}
+    GCHUNKS --> PICK
+    PICK --> GEN["答案生成<br/>强制 [对话ID] 引用 + 免责声明 + 兜底"]
     GEN --> OUT["输出答案"]
 ```
 
