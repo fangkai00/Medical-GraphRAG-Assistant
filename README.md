@@ -36,7 +36,7 @@ graph TB
     subgraph RETRIEVE["检索层（双层混合 · 模式择优）"]
         Local["Local Search<br/>图谱通道 ∪ (向量+BM25 RRF 融合)"]
         Global["Global Search<br/>社区摘要向量召回 → 聚合实体"]
-        Pick{"模式择优<br/>local/global 直通<br/>auto 取 text_chunks 多者"}
+        Pick{"模式择优<br/>local/global 直通<br/>auto 归一化分数择优"}
     end
     Gen["答案生成<br/>强制引用 + 免责声明 + 兜底"]
     UI["CLI / Web Demo<br/>Streamlit"]
