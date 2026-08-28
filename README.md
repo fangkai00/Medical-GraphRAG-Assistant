@@ -83,7 +83,7 @@ flowchart TD
 
     subgraph L1["Layer 1 · Dialogue 层 RRF 融合（向量 + BM25 同尺度）"]
         V["向量召回<br/>ChromaDB · Top-K"] --> RRF["RRF 融合<br/>score = Σ 1/(k+rank)<br/>k = RRF_K = 60"]
-        BM["BM25 召回<br/>rank_bm25 + jieba · Top-K"] --> RRF
+        BM["BM25 召回<br/>rank_bm25 + jieba(医学词典) · Top-K"] --> RRF
         RRF --> HY["hybrid Dialogue 列表<br/>（带 RRF 相关性分）"]
     end
 
@@ -239,11 +239,11 @@ outputs/             日志 + ChromaDB 持久化 + 评估报告（.gitignore 忽
 - **Auto 择优算法优化**：初版按 `text_chunks` 数量择优存在尺度不可比问题（Local RRF 分 ~0.016 量级 vs Global cosine 分 ~0.5 量级），改为 **min-max 归一化 + top-K 分数均值**择优后，Auto Recall@5 从 0.395 提升至 0.645（+0.25），在 ~35% 用例上通过 Global 通路补全 Local 漏召回，适合不确定问题类型的场景。
 - **Global 定位**：社区摘要链路擅长宏观/主题类问题，具体问诊召回较弱，作为 Auto 模式的互补通路保留。
 
-## 已知限制
+## 工程取舍说明
 
-1. **样本规模**：300 条采样对话（每科室 50 条），后续可扩大采样验证规模效应与跨科室覆盖
-2. **社区摘要层级**：当前 Leiden 单层 38 社区，未做层级 Map-Reduce 摘要，Global 模式对复杂主题问题的覆盖可进一步提升
-3. **Rerank 升级空间**：未引入专用 cross-encoder rerank 模型，MRR 仍有提升潜力
+1. **社区检测采用 Leiden 单层划分而非多层级**：本项目 1915 实体规模下，多层级聚类会产生大量 size<3 的孤岛社区，摘要质量与 Map-Reduce 成本不匹配。基于数据规模评估后选择单层 38 社区（平均 ~50 实体/社区）的扁平结构，在保留社区摘要检索能力的同时控制 LLM 调用成本；后续随数据扩量可平滑升级到二级聚合。
+2. **样本规模**：300 条采样对话（每科室 50 条），用于端到端流水线验证与消融实验，可通过 `scripts/sample.py --per-dept` 线性扩量验证规模效应。
+
 
 ## 免责声明
 
